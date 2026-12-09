@@ -1,0 +1,1020 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FBMPrime Grab — Fast 4K Video, Reels &amp; Channel Downloader for Windows</title>
+<meta name="description" content="FBMPrime Grab is a fast, native Windows desktop downloader built for creators, editors, and archivists. Download 4K videos, Shorts, Reels, X/Twitter media, and full channels from 20+ platforms cleanly organized.">
+<meta name="keywords" content="FBMPrime Grab, 4K Video Downloader, Windows Video Downloader, YouTube Channel Downloader, Facebook Reels Downloader, X Twitter Media Downloader, Built-in FFmpeg">
+<meta name="author" content="Muhammad Ahmed Ali">
+<link rel="canonical" href="https://fbmprime.store/fbmprime-grab/">
+
+<!-- Open Graph -->
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://fbmprime.store/fbmprime-grab/">
+<meta property="og:title" content="FBMPrime Grab — Download Videos, Reels &amp; Full Channels in 4K">
+<meta property="og:description" content="Native Windows desktop downloader for 20+ platforms with built-in FFmpeg, smart filename templates, auto folder sorting, and batch channel grabbing.">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800;900&family=Space+Grotesk:wght@500;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+<link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+<style>
+:root {
+    --primary-blue: #1e3c72;
+    --secondary-blue: #2a5298;
+    --accent-blue: #2563eb;
+    --accent-green: #25D366;
+    --accent-emerald: #10b981;
+    --dark-navy: #0f172a;
+    --light-bg: #f8fafc;
+    --text-dark: #1e293b;
+    --text-muted: #64748b;
+    --border: #e2e8f0;
+    --font: 'Plus Jakarta Sans', sans-serif;
+}
+* { margin:0; padding:0; box-sizing:border-box; }
+html { scroll-behavior: smooth; }
+body { font-family: var(--font); background: var(--light-bg); color: var(--text-dark); overflow-x: hidden; }
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-thumb { background: var(--accent-blue); border-radius: 3px; }
+
+/* NAVBAR */
+.navbar-fbm {
+    background: rgba(255,255,255,0.97);
+    backdrop-filter: blur(12px);
+    box-shadow: 0 2px 20px rgba(0,0,0,0.06);
+    border-bottom: 1px solid var(--border);
+}
+
+/* HERO */
+.hero-section {
+    background: radial-gradient(circle at 30% 20%, rgba(37,99,235,0.22) 0%, transparent 60%),
+                radial-gradient(circle at 80% 80%, rgba(16,185,129,0.14) 0%, transparent 60%),
+                linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+    color: #fff;
+    padding: 105px 0 130px;
+    position: relative;
+    overflow: hidden;
+}
+.hero-section::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image: linear-gradient(rgba(255,255,255,0.04) 1px, transparent 1px),
+                      linear-gradient(90deg, rgba(255,255,255,0.04) 1px, transparent 1px);
+    background-size: 50px 50px;
+    animation: gridShift 20s linear infinite;
+}
+@keyframes gridShift { 0%{transform:translateY(0)} 100%{transform:translateY(50px)} }
+.hero-section::after {
+    content: '';
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    height: 50px;
+    background: var(--light-bg);
+    clip-path: polygon(0 100%, 100% 100%, 100% 0);
+}
+.hero-badge {
+    background: rgba(37,211,102,0.15);
+    color: #34d399;
+    border: 1px solid rgba(52,211,153,0.35);
+    padding: 7px 18px;
+    border-radius: 50px;
+    font-size: 13px;
+    font-weight: 700;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+}
+.hero-badge .dot { width:8px; height:8px; background:#34d399; border-radius:50%; animation:pulse 2s infinite; }
+@keyframes pulse { 0%,100%{transform:scale(1);opacity:1} 50%{transform:scale(1.4);opacity:0.6} }
+.hero-grad { background: linear-gradient(90deg, #60a5fa, #34d399); -webkit-background-clip:text; -webkit-text-fill-color:transparent; }
+
+.trust-strip {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 14px 28px;
+    margin-top: 28px;
+}
+.trust-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 13.5px;
+    font-weight: 600;
+    color: rgba(255,255,255,0.88);
+    background: rgba(15,23,42,0.28);
+    border: 1px solid rgba(255,255,255,0.14);
+    padding: 7px 15px;
+    border-radius: 50px;
+    backdrop-filter: blur(8px);
+}
+.trust-item i { color: #34d399; }
+
+/* STATS BANNER */
+.stat-banner {
+    background: #fff;
+    border-radius: 20px;
+    padding: 32px;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.06);
+    margin-top: -55px;
+    position: relative;
+    z-index: 10;
+    border: 1px solid var(--border);
+}
+
+/* CYBER DARK PLATFORMS SHOWCASE */
+.preview-cyber-section {
+    background: radial-gradient(circle at 50% 15%, #0f1e3d 0%, #080d1a 60%, #030712 100%) !important;
+    position: relative;
+    border: none !important;
+}
+.cyber-grid-overlay {
+    position: absolute;
+    inset: 0;
+    background-image:
+        linear-gradient(to right, rgba(59, 130, 246, 0.05) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(59, 130, 246, 0.05) 1px, transparent 1px);
+    background-size: 36px 36px;
+    mask-image: radial-gradient(ellipse 75% 65% at 50% 50%, #000 60%, transparent 100%);
+    -webkit-mask-image: radial-gradient(ellipse 75% 65% at 50% 50%, #000 60%, transparent 100%);
+    pointer-events: none;
+    z-index: 1;
+}
+.web3-glow-mesh {
+    position: absolute;
+    width: 650px;
+    height: 650px;
+    background: radial-gradient(circle, rgba(59, 130, 246, 0.2) 0%, rgba(16, 185, 129, 0.14) 45%, rgba(139, 92, 246, 0.1) 70%, transparent 80%);
+    filter: blur(60px);
+    border-radius: 50%;
+    z-index: 1;
+    pointer-events: none;
+    animation: web3MeshFloat 12s ease-in-out infinite alternate;
+}
+.web3-mesh-1 { top: -80px; left: -120px; }
+.web3-mesh-2 { bottom: -100px; right: -100px; animation-duration: 15s; animation-direction: alternate-reverse; }
+@keyframes web3MeshFloat {
+    0% { transform: translate(0, 0) scale(1) rotate(0deg); }
+    50% { transform: translate(45px, -35px) scale(1.12) rotate(15deg); }
+    100% { transform: translate(-35px, 45px) scale(0.95) rotate(-10deg); }
+}
+
+.web3-beam-wrapper {
+    position: relative;
+    border-radius: 18px;
+    padding: 1.5px;
+    background: rgba(255, 255, 255, 0.08);
+    overflow: hidden;
+    height: 100%;
+    box-shadow: 0 20px 50px -15px rgba(0, 0, 0, 0.8), 0 0 0 1px rgba(255, 255, 255, 0.05);
+    transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.web3-beam-wrapper::before {
+    content: '';
+    position: absolute;
+    inset: -100%;
+    background: conic-gradient(from 0deg, transparent 0 315deg, var(--beam-color1, #60a5fa) 342deg, var(--beam-color2, #34d399) 360deg);
+    animation: rotateLaserBeam 4.5s linear infinite;
+    pointer-events: none;
+    z-index: 1;
+}
+@keyframes rotateLaserBeam { 100% { transform: rotate(360deg); } }
+.web3-beam-wrapper:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 30px 70px -15px rgba(0, 0, 0, 0.9), 0 0 30px rgba(59, 130, 246, 0.35);
+}
+.platform-card-inner {
+    position: relative;
+    background: rgba(8, 13, 26, 0.96);
+    border-radius: 16.5px;
+    padding: 28px;
+    height: 100%;
+    z-index: 2;
+    display: flex;
+    flex-direction: column;
+}
+.platform-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    color: #e2e8f0;
+    font-size: 12.5px;
+    font-weight: 600;
+    padding: 6px 12px;
+    border-radius: 10px;
+    transition: all 0.25s ease;
+}
+.platform-chip:hover {
+    background: rgba(37, 99, 235, 0.22);
+    border-color: rgba(96, 165, 250, 0.5);
+    color: #fff;
+    transform: translateY(-2px);
+}
+.platform-chip small {
+    color: #94a3b8;
+    font-weight: 500;
+    font-size: 11px;
+}
+.growing-banner {
+    background: rgba(16, 185, 129, 0.08);
+    border: 1px solid rgba(52, 211, 153, 0.28);
+    border-radius: 16px;
+    padding: 18px 24px;
+    color: #cbd5e1;
+    backdrop-filter: blur(10px);
+}
+
+/* FEATURE CARDS */
+.feat-mod-card {
+    background: #fff;
+    border: 1px solid rgba(0,0,0,0.06);
+    border-radius: 20px;
+    padding: 30px 26px;
+    position: relative;
+    overflow: hidden;
+    transition: all 0.45s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+.feat-mod-card::after {
+    content: '';
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    height: 4px;
+    background: var(--mc, #2563eb);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.45s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+.feat-mod-card:hover { transform: translateY(-10px); box-shadow: 0 20px 40px rgba(0,0,0,0.08); border-color: var(--mc, #2563eb); }
+.feat-mod-card:hover::after { transform: scaleX(1); }
+.feat-mod-card:hover .feat-mod-icon { transform: scale(1.1) rotate(-8deg); background: var(--mc, #2563eb); color: #fff !important; }
+.feat-mod-icon {
+    width: 58px; height: 58px;
+    border-radius: 14px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 22px;
+    transition: all 0.4s ease;
+    background: var(--mc-light, rgba(37,99,235,0.08));
+    color: var(--mc, #2563eb);
+}
+.feat-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: auto; padding-top: 8px; }
+.feat-tag {
+    background: rgba(37,99,235,0.07);
+    border: 1px solid rgba(37,99,235,0.15);
+    color: var(--accent-blue);
+    font-size: 11px; font-weight: 700;
+    padding: 3px 10px;
+    border-radius: 30px;
+}
+.token-code {
+    background: #f1f5f9;
+    color: #1e3c72;
+    border: 1px solid #cbd5e1;
+    padding: 2px 7px;
+    border-radius: 6px;
+    font-family: 'Space Grotesk', monospace;
+    font-size: 12px;
+    font-weight: 700;
+}
+.feat-list { list-style: none; padding: 0; margin: 6px 0 0; display: flex; flex-direction: column; gap: 7px; }
+.feat-list li { font-size: 13.5px; color: var(--text-muted); display: flex; align-items: flex-start; gap: 8px; line-height: 1.5; }
+.feat-list li i { margin-top: 4px; flex-shrink: 0; }
+
+/* PRICING CARD */
+.price-card {
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 24px;
+    padding: 42px 36px;
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    position: relative;
+    box-shadow: 0 20px 50px rgba(37,99,235,0.09);
+}
+.price-card.popular { border-color: var(--accent-blue); border-width: 2px; background: linear-gradient(180deg, #ffffff 0%, #eff6ff 100%); }
+.popular-badge {
+    position: absolute;
+    top: -15px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: linear-gradient(135deg, var(--primary-blue), var(--accent-blue));
+    color: #fff;
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 0.8px;
+    padding: 6px 22px;
+    border-radius: 30px;
+    white-space: nowrap;
+    box-shadow: 0 6px 20px rgba(37,99,235,0.35);
+}
+.price-amount-val { font-size: 58px; font-weight: 900; color: var(--text-dark); font-family: 'Space Grotesk', sans-serif; line-height: 1; }
+.price-features li { font-size: 14.5px; color: var(--text-dark); display: flex; align-items: flex-start; gap: 11px; padding: 7px 0; border-bottom: 1px dashed rgba(226,232,240,0.7); }
+.price-features li:last-child { border-bottom: none; }
+.price-features li i.check { color: #10b981; margin-top: 4px; flex-shrink: 0; }
+
+.pay-method-pill {
+    background: #fff;
+    border: 1px solid var(--border);
+    color: var(--text-dark);
+    font-size: 12px;
+    font-weight: 700;
+    padding: 6px 13px;
+    border-radius: 30px;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+}
+
+/* FAQ */
+.faq-item {
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    margin-bottom: 12px;
+    overflow: hidden;
+    transition: border-color 0.2s;
+}
+.faq-item.open { border-color: var(--accent-blue); }
+.faq-q { padding: 20px 24px; display: flex; justify-content: space-between; align-items: center; cursor: pointer; gap: 20px; }
+.faq-q span { font-size: 15px; font-weight: 700; color: var(--text-dark); }
+.faq-arrow { width: 28px; height: 28px; background: rgba(37,99,235,0.08); border-radius: 8px; display: flex; align-items: center; justify-content: center; color: var(--accent-blue); flex-shrink: 0; transition: transform 0.25s; }
+.faq-item.open .faq-arrow { transform: rotate(180deg); background: var(--accent-blue); color: #fff; }
+.faq-a { max-height: 0; overflow: hidden; transition: max-height 0.35s ease, padding 0.2s ease; padding: 0 24px; }
+.faq-item.open .faq-a { max-height: 320px; padding: 0 24px 20px; }
+.faq-a p { font-size: 14px; color: var(--text-muted); line-height: 1.8; margin: 0; }
+
+/* CTA CONTACT BOX */
+.cta-contact-box {
+    background: linear-gradient(135deg, #0f172a 0%, #1e3c72 100%);
+    color: #fff;
+    border-radius: 24px;
+    padding: 50px 40px;
+    position: relative;
+    overflow: hidden;
+}
+.cta-contact-box::before { content: ''; position: absolute; width: 350px; height: 350px; background: rgba(255,255,255,0.03); border-radius: 50%; top: -100px; right: -100px; }
+.support-info-card {
+    background: rgba(255,255,255,0.07);
+    border: 1px solid rgba(255,255,255,0.12);
+    border-radius: 14px;
+    padding: 16px 18px;
+    text-align: left;
+    transition: all 0.25s ease;
+}
+.support-info-card:hover {
+    background: rgba(255,255,255,0.12);
+    transform: translateY(-3px);
+}
+
+/* BUTTONS */
+.btn-fbm-primary { background: linear-gradient(135deg, var(--primary-blue), var(--accent-blue)); color: #fff !important; border: none; border-radius: 50px; padding: 14px 32px; font-weight: 700; font-size: 15px; text-decoration: none; display: inline-flex; align-items: center; gap: 10px; box-shadow: 0 8px 25px rgba(37,99,235,0.3); transition: all 0.3s ease; }
+.btn-fbm-primary:hover { transform: translateY(-3px); box-shadow: 0 15px 35px rgba(37,99,235,0.4); }
+
+.btn-hero-emerald { background: linear-gradient(135deg, #10b981, #059669); color: #fff !important; border: none; border-radius: 50px; padding: 15px 34px; font-weight: 800; font-size: 16px; text-decoration: none; display: inline-flex; align-items: center; gap: 10px; box-shadow: 0 10px 28px rgba(16,185,129,0.38); transition: all 0.3s ease; }
+.btn-hero-emerald:hover { transform: translateY(-3px); box-shadow: 0 16px 36px rgba(16,185,129,0.48); }
+
+.btn-wa-cta { background: #25D366; color: #fff !important; border: none; border-radius: 50px; padding: 14px 32px; font-weight: 700; font-size: 15px; text-decoration: none; display: inline-flex; align-items: center; gap: 10px; box-shadow: 0 8px 25px rgba(37,211,102,0.35); animation: pulseWa 2.5s infinite; transition: all 0.3s ease; }
+@keyframes pulseWa { 0%{box-shadow:0 0 0 0 rgba(37,211,102,0.6)} 70%{box-shadow:0 0 0 14px rgba(37,211,102,0)} 100%{box-shadow:0 0 0 0 rgba(37,211,102,0)} }
+.btn-wa-cta:hover { background: #1ebe5c; transform: translateY(-2px); }
+
+/* SECTION LABELS */
+.sec-badge { display: inline-block; font-size: 12px; font-weight: 700; letter-spacing: 1.5px; color: var(--accent-blue); text-transform: uppercase; background: rgba(37,99,235,0.07); border: 1px solid rgba(37,99,235,0.2); padding: 5px 16px; border-radius: 30px; margin-bottom: 14px; }
+.sec-line { height: 4px; width: 70px; background: linear-gradient(90deg, var(--primary-blue), #10b981); border-radius: 2px; margin: 16px auto 0; }
+
+/* FLOATING WA & BTT */
+.floating-wa { position: fixed; bottom: 28px; right: 28px; z-index: 9999; width: 60px; height: 60px; background: #25D366; color: #fff; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 30px; text-decoration: none; box-shadow: 0 8px 25px rgba(37,211,102,0.4); animation: pulseWa 2.5s infinite; transition: transform 0.3s; }
+.floating-wa:hover { transform: scale(1.15) rotate(-5deg); color: #fff; }
+#btt { position: fixed; bottom: 28px; left: 28px; z-index: 9999; width: 50px; height: 50px; background: var(--primary-blue); color: #fff; border-radius: 50%; border: none; display: flex; align-items: center; justify-content: center; font-size: 18px; opacity: 0; visibility: hidden; transition: all 0.3s ease; cursor: pointer; box-shadow: 0 5px 15px rgba(0,0,0,0.2); }
+#btt.show { opacity: 1; visibility: visible; }
+#btt:hover { transform: translateY(-3px); background: var(--accent-blue); }
+
+/* FOOTER */
+footer { background: var(--dark-navy); color: #94a3b8; padding: 50px 0; text-align: center; }
+footer .foot-logo { font-size: 22px; font-weight: 900; color: #fff; font-family: 'Space Grotesk', sans-serif; margin-bottom: 10px; }
+footer .foot-links a { color: #cbd5e1; text-decoration: none; font-size: 13.5px; font-weight: 600; transition: color 0.2s; }
+footer .foot-links a:hover { color: #60a5fa; }
+
+@keyframes float-blob { 0%{transform:translate(0,0) scale(1)} 33%{transform:translate(20px,-40px) scale(1.1)} 66%{transform:translate(-20px,20px) scale(0.9)} 100%{transform:translate(0,0) scale(1)} }
+
+@media (max-width: 767px) {
+    section { padding: 40px 0 !important; }
+    .hero-section { padding: 75px 0 65px !important; }
+    .hero-section h1 { font-size: 1.85rem !important; line-height: 1.25 !important; letter-spacing: -0.5px !important; }
+    .hero-section p { font-size: 14.5px !important; line-height: 1.6 !important; margin-bottom: 22px !important; }
+    .hero-badge { font-size: 11px !important; padding: 5px 12px !important; }
+    .stat-banner { margin-top: 20px !important; padding: 20px 15px !important; }
+    .price-card { padding: 28px 20px !important; }
+    .price-amount-val { font-size: 42px !important; }
+    .cta-contact-box { padding: 34px 20px !important; }
+    .floating-wa { width: 50px !important; height: 50px !important; font-size: 26px !important; bottom: 16px !important; right: 16px !important; }
+    #btt { width: 40px !important; height: 40px !important; font-size: 16px !important; bottom: 16px !important; left: 16px !important; }
+}
+</style>
+</head>
+<body>
+
+<!-- FLOATING WHATSAPP -->
+<a href="https://wa.me/923241703901?text=Hi!+I+want+to+know+more+about+FBMPrime+Grab" class="floating-wa" target="_blank" rel="noopener noreferrer" title="Chat with Support"><i class="fa-brands fa-whatsapp"></i></a>
+
+<!-- BACK TO TOP -->
+<button id="btt" title="Back to top"><i class="fa-solid fa-arrow-up"></i></button>
+
+<!-- NAVBAR -->
+<nav class="navbar navbar-expand-lg navbar-fbm sticky-top py-3">
+    <div class="container">
+        <a class="navbar-brand d-flex align-items-center gap-2" href="../">
+            <span class="fw-extrabold text-primary fs-5 border-end border-2 pe-2 me-1" style="border-color:#2563eb!important;letter-spacing:0.5px;">FBMPrime</span>
+            <span class="fw-bold text-dark d-inline" style="font-size: clamp(11px, 2.8vw, 15px);">Grab &mdash; 4K Media Downloader</span>
+        </a>
+        <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navGrab"><span class="navbar-toggler-icon"></span></button>
+        <div class="collapse navbar-collapse" id="navGrab">
+            <ul class="navbar-nav mx-auto align-items-center gap-1">
+                <li class="nav-item"><a class="nav-link fw-semibold small" href="#platforms">Platforms</a></li>
+                <li class="nav-item"><a class="nav-link fw-semibold small" href="#features">Features</a></li>
+                <li class="nav-item"><a class="nav-link fw-semibold small" href="#pricing">Pricing</a></li>
+                <li class="nav-item"><a class="nav-link fw-semibold small" href="#faq">FAQ</a></li>
+                <li class="nav-item"><a class="nav-link fw-semibold small" href="#contact">Support</a></li>
+            </ul>
+            <div class="d-flex align-items-center gap-2">
+                <a href="../" class="btn btn-outline-secondary btn-sm fw-bold rounded-pill px-3">
+                    <i class="fa-solid fa-arrow-left me-1"></i> Portfolio
+                </a>
+                <a href="#pricing" class="btn-fbm-primary py-2 px-4 rounded-pill fs-6">
+                    <i class="fa-solid fa-bolt"></i> Buy Pro &mdash; $35
+                </a>
+            </div>
+        </div>
+    </div>
+</nav>
+
+<!-- 1. HERO SECTION -->
+<section class="hero-section text-center position-relative">
+    <div class="container position-relative" style="z-index:2; max-width:980px;">
+        <span class="hero-badge mb-4 d-inline-flex">
+            <span class="dot"></span>
+            Windows Desktop App &middot; All-in-One Setup &middot; Built-in FFmpeg
+        </span>
+        <h1 class="fw-extrabold text-white mb-4" style="font-size: clamp(32px,5.2vw,62px); letter-spacing: -1.5px; line-height: 1.12;">
+            Download Videos, Reels &amp; Full Channels in <span class="hero-grad">4K</span> &mdash; Cleanly Organized, Zero Hassle.
+        </h1>
+        <p class="text-light mb-5 mx-auto" style="max-width:740px; font-size:17.5px; opacity:0.92; line-height:1.75;">
+            FBMPrime Grab is a fast, native Windows desktop downloader built for creators, editors, and archivists. Grab single videos, Shorts, Reels, X/Twitter media, or entire channels in up to 4K &mdash; automatically named by <strong>Title</strong>, <strong>Upload Date</strong>, or <strong>Creator</strong>, and sorted into clean folders on your PC.
+        </p>
+        <div class="d-flex justify-content-center align-items-center gap-3 flex-wrap">
+            <!-- PASTE YOUR GITHUB RELEASE DOWNLOAD LINK INSIDE href="..." BELOW -->
+            <a href="YOUR_GITHUB_DOWNLOAD_LINK_HERE" class="btn-hero-emerald" target="_blank" rel="noopener noreferrer">
+                <i class="fa-solid fa-download"></i> Download FBMPrime Grab
+            </a>
+            <a href="#platforms" class="btn btn-outline-light btn-lg rounded-pill px-4 fw-semibold">
+                <i class="fa-solid fa-layer-group me-1"></i> See Supported Platforms
+            </a>
+        </div>
+
+        <!-- Trust Strip -->
+        <div class="trust-strip" data-aos="fade-up" data-aos-delay="150">
+            <span class="trust-item"><i class="fa-solid fa-box-open"></i> Instant Windows Installer (No Python, No FFmpeg, No extra setup needed)</span>
+            <span class="trust-item"><i class="fa-solid fa-arrows-rotate"></i> 1-Click In-App Auto-Updates</span>
+            <span class="trust-item"><i class="fa-solid fa-shield-halved"></i> Secure Hardware-Bound Pro License</span>
+        </div>
+    </div>
+</section>
+
+<!-- STATS BANNER -->
+<div class="container">
+    <div class="stat-banner">
+        <div class="row g-4 text-center">
+            <div class="col-md-3 col-6" data-aos="fade-up" data-aos-delay="100">
+                <h3 class="fw-extrabold text-primary mb-1">20+</h3>
+                <p class="text-muted small m-0 fw-semibold"><i class="fa-solid fa-globe me-1 text-primary"></i> Supported Platforms</p>
+            </div>
+            <div class="col-md-3 col-6" data-aos="fade-up" data-aos-delay="200">
+                <h3 class="fw-extrabold text-success mb-1">4K UHD</h3>
+                <p class="text-muted small m-0 fw-semibold"><i class="fa-solid fa-film me-1 text-success"></i> Video + MP3 Audio</p>
+            </div>
+            <div class="col-md-3 col-6" data-aos="fade-up" data-aos-delay="300">
+                <h3 class="fw-extrabold text-warning mb-1">1-Click</h3>
+                <p class="text-muted small m-0 fw-semibold"><i class="fa-solid fa-arrows-rotate me-1 text-warning"></i> Auto-Updater Built-In</p>
+            </div>
+            <div class="col-md-3 col-6" data-aos="fade-up" data-aos-delay="400">
+                <h3 class="fw-extrabold text-danger mb-1">100%</h3>
+                <p class="text-muted small m-0 fw-semibold"><i class="fa-brands fa-windows me-1 text-danger"></i> Standalone Installer</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- 2. SUPPORTED PLATFORMS (CYBER DARK SHOWCASE) -->
+<section id="platforms" class="preview-cyber-section py-5 mt-5 position-relative overflow-hidden">
+    <div class="cyber-grid-overlay"></div>
+    <div class="web3-glow-mesh web3-mesh-1"></div>
+    <div class="web3-glow-mesh web3-mesh-2"></div>
+
+    <div class="container position-relative py-4" style="max-width:1180px; z-index:3;">
+        <div class="text-center mb-5" data-aos="fade-up">
+            <span class="sec-badge mb-2 d-inline-block" style="background:rgba(16,185,129,0.14); color:#34d399; border:1px solid rgba(52,211,153,0.35);">
+                <i class="fa-solid fa-globe me-1"></i> 20+ Major Platforms
+            </span>
+            <h2 class="fw-extrabold mt-1 mb-3" style="font-size:clamp(1.7rem,4vw,2.6rem); letter-spacing:-0.5px; color:#f8fafc;">
+                One App. Every Major <span style="background:linear-gradient(90deg,#60a5fa,#34d399); -webkit-background-clip:text; -webkit-text-fill-color:transparent;">Video &amp; Media Platform.</span>
+            </h2>
+            <p class="mx-auto mb-0" style="color:#94a3b8; font-size:15.5px; max-width:700px; line-height:1.7;">
+                Paste any video, reel, short, playlist, or creator profile link &mdash; FBMPrime Grab handles extraction, high-speed downloading, and audio/video merging automatically.
+            </p>
+        </div>
+
+        <div class="row g-4">
+            <!-- Category 1: Global Video & Social -->
+            <div class="col-lg-6" data-aos="fade-up" data-aos-delay="100">
+                <div class="web3-beam-wrapper" style="--beam-color1:#3b82f6; --beam-color2:#06b6d4;">
+                    <div class="platform-card-inner">
+                        <div class="d-flex align-items-center justify-content-between mb-3">
+                            <div class="d-flex align-items-center gap-3">
+                                <div class="d-flex align-items-center justify-content-center rounded-3" style="width:46px;height:46px;background:rgba(59,130,246,0.15);color:#60a5fa;font-size:20px;">
+                                    <i class="fa-solid fa-share-nodes"></i>
+                                </div>
+                                <div>
+                                    <h5 class="fw-bold text-white m-0">Global Video &amp; Social</h5>
+                                    <small style="color:#64748b;">Videos, Reels, Shorts, Profiles &amp; Channels</small>
+                                </div>
+                            </div>
+                            <span class="badge rounded-pill" style="background:rgba(59,130,246,0.18);color:#93c5fd;border:1px solid rgba(59,130,246,0.35);">11 Platforms</span>
+                        </div>
+                        <div class="d-flex flex-wrap gap-2 mt-2">
+                            <span class="platform-chip"><i class="fa-brands fa-youtube text-danger"></i> YouTube <small>(Videos, Shorts, Playlists &amp; Channels)</small></span>
+                            <span class="platform-chip"><i class="fa-brands fa-facebook text-primary"></i> Facebook <small>(Reels, Watch, Pages &amp; Groups)</small></span>
+                            <span class="platform-chip"><i class="fa-brands fa-instagram" style="color:#ec4899;"></i> Instagram <small>(Reels, Posts &amp; Profiles)</small></span>
+                            <span class="platform-chip"><i class="fa-brands fa-tiktok text-info"></i> TikTok <small>(Videos &amp; Profiles)</small></span>
+                            <span class="platform-chip"><i class="fa-brands fa-x-twitter text-white"></i> Twitter / X <small>(Videos, Photos &amp; Media Profiles)</small></span>
+                            <span class="platform-chip"><i class="fa-brands fa-reddit" style="color:#f97316;"></i> Reddit <small>(v.redd.it HD + Audio)</small></span>
+                            <span class="platform-chip"><i class="fa-brands fa-vimeo-v text-info"></i> Vimeo</span>
+                            <span class="platform-chip"><i class="fa-solid fa-play text-primary"></i> Dailymotion</span>
+                            <span class="platform-chip"><i class="fa-solid fa-video text-success"></i> Rumble</span>
+                            <span class="platform-chip"><i class="fa-brands fa-pinterest text-danger"></i> Pinterest</span>
+                            <span class="platform-chip"><i class="fa-brands fa-snapchat text-warning"></i> Snapchat Spotlight</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Category 2 & 3 Stack -->
+            <div class="col-lg-6 d-flex flex-column gap-4">
+                <!-- Live & Streaming -->
+                <div data-aos="fade-up" data-aos-delay="180">
+                    <div class="web3-beam-wrapper" style="--beam-color1:#a855f7; --beam-color2:#ec4899;">
+                        <div class="platform-card-inner">
+                            <div class="d-flex align-items-center justify-content-between mb-3">
+                                <div class="d-flex align-items-center gap-3">
+                                    <div class="d-flex align-items-center justify-content-center rounded-3" style="width:46px;height:46px;background:rgba(168,85,247,0.16);color:#c084fc;font-size:20px;">
+                                        <i class="fa-solid fa-tower-broadcast"></i>
+                                    </div>
+                                    <div>
+                                        <h5 class="fw-bold text-white m-0">Live &amp; Streaming</h5>
+                                        <small style="color:#64748b;">VOD Archives &amp; Stream Highlights</small>
+                                    </div>
+                                </div>
+                                <span class="badge rounded-pill" style="background:rgba(168,85,247,0.18);color:#d8b4fe;border:1px solid rgba(168,85,247,0.35);">High Bitrate</span>
+                            </div>
+                            <div class="d-flex flex-wrap gap-2 mt-1">
+                                <span class="platform-chip"><i class="fa-brands fa-twitch" style="color:#a855f7;"></i> Twitch <small>(VODs &amp; Clips)</small></span>
+                                <span class="platform-chip"><i class="fa-solid fa-bolt" style="color:#22c55e;"></i> Kick <small>(VODs &amp; Clips)</small></span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Asian & Chinese Platforms -->
+                <div class="flex-grow-1" data-aos="fade-up" data-aos-delay="240">
+                    <div class="web3-beam-wrapper" style="--beam-color1:#10b981; --beam-color2:#f59e0b;">
+                        <div class="platform-card-inner">
+                            <div class="d-flex align-items-center justify-content-between mb-3">
+                                <div class="d-flex align-items-center gap-3">
+                                    <div class="d-flex align-items-center justify-content-center rounded-3" style="width:46px;height:46px;background:rgba(16,185,129,0.16);color:#34d399;font-size:20px;">
+                                        <i class="fa-solid fa-earth-asia"></i>
+                                    </div>
+                                    <div>
+                                        <h5 class="fw-bold text-white m-0">Asian &amp; Chinese Platforms</h5>
+                                        <small style="color:#64748b;">Built-in PhantomJS Engine Support</small>
+                                    </div>
+                                </div>
+                                <span class="badge rounded-pill" style="background:rgba(16,185,129,0.18);color:#6ee7b7;border:1px solid rgba(16,185,129,0.35);">7 Platforms</span>
+                            </div>
+                            <div class="d-flex flex-wrap gap-2 mt-1">
+                                <span class="platform-chip"><i class="fa-solid fa-tv text-info"></i> Bilibili</span>
+                                <span class="platform-chip"><i class="fa-solid fa-music text-white"></i> Douyin</span>
+                                <span class="platform-chip"><i class="fa-brands fa-weibo text-danger"></i> Weibo</span>
+                                <span class="platform-chip"><i class="fa-solid fa-film text-primary"></i> Youku</span>
+                                <span class="platform-chip"><i class="fa-solid fa-circle-play text-success"></i> iQIYI <small>(built-in PhantomJS support)</small></span>
+                                <span class="platform-chip"><i class="fa-solid fa-clapperboard text-warning"></i> WeTV</span>
+                                <span class="platform-chip"><i class="fa-solid fa-gamepad" style="color:#fb923c;"></i> Huya</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Growing Platform Support Callout -->
+        <div class="growing-banner mt-4 d-flex align-items-center justify-content-between flex-wrap gap-3" data-aos="fade-up" data-aos-delay="280">
+            <div class="d-flex align-items-start gap-3">
+                <i class="fa-solid fa-rocket text-success fs-4 mt-1"></i>
+                <div>
+                    <strong class="text-white">Growing Platform Support:</strong>
+                    <span class="ms-1"><em>New platforms and extractors are continuously added and delivered straight to your app via 1-click Auto-Update &mdash; at no extra cost during your active plan.</em></span>
+                </div>
+            </div>
+            <a href="#pricing" class="btn btn-sm btn-success fw-bold rounded-pill px-3 py-2 flex-shrink-0">
+                <i class="fa-solid fa-check me-1"></i> Included in Pro Plan
+            </a>
+        </div>
+    </div>
+</section>
+
+<!-- 3. WHY CUSTOMERS LOVE FBMPRIME GRAB (KEY FEATURES) -->
+<section id="features" class="py-5 position-relative overflow-hidden" style="background: #f8fafc;">
+    <div class="position-absolute rounded-circle" style="width:500px;height:500px;background:radial-gradient(circle,rgba(37,99,235,0.04) 0%,transparent 70%);top:-100px;left:-150px;animation:float-blob 10s ease-in-out infinite;"></div>
+    <div class="container position-relative py-3" style="z-index:2; max-width:1200px;">
+        <div class="text-center mb-5" data-aos="fade-up">
+            <span class="sec-badge">Key Features</span>
+            <h2 class="fw-extrabold text-dark display-6 mb-2">Why Customers Love FBMPrime Grab</h2>
+            <div class="sec-line mx-auto"></div>
+            <p class="text-muted mt-3 mx-auto" style="max-width:650px;">Engineered from the ground up for effortless media archiving, ultra-clean file management, and desktop-grade download reliability.</p>
+        </div>
+
+        <div class="row g-4">
+            <!-- Feature 1: Smart Filename Templates -->
+            <div class="col-lg-6 col-md-6" data-aos="fade-up" data-aos-delay="100">
+                <div class="feat-mod-card" style="--mc:#2563eb; --mc-light:rgba(37,99,235,0.08);">
+                    <div class="feat-mod-icon"><i class="fa-solid fa-wand-magic-sparkles"></i></div>
+                    <h5 class="fw-extrabold text-dark mb-1">1. Smart Filename Templates (Save by Title, Date &amp; Creator)</h5>
+                    <p class="text-muted small mb-2" style="line-height:1.7;">Never deal with messy <code>video_123984.mp4</code> files again. Choose a preset or build your own naming rule:</p>
+                    <ul class="feat-list">
+                        <li><i class="fa-solid fa-check text-primary"></i><span><strong>Title Only:</strong> <span class="token-code">{title}</span></span></li>
+                        <li><i class="fa-solid fa-check text-primary"></i><span><strong>Date + Title:</strong> <span class="token-code">{upload_date} - {title}</span></span></li>
+                        <li><i class="fa-solid fa-check text-primary"></i><span><strong>Creator + Title:</strong> <span class="token-code">{uploader} - {title}</span></span></li>
+                        <li><i class="fa-solid fa-check text-primary"></i><span><strong>Title + Video ID:</strong> <span class="token-code">{title} [{id}]</span></span></li>
+                        <li><i class="fa-solid fa-check text-primary"></i><span><strong>Full Tagging:</strong> <span class="token-code">{platform}_{uploader}_{title}</span></span></li>
+                    </ul>
+                    <div class="feat-tags">
+                        <span class="feat-tag">{title}</span>
+                        <span class="feat-tag">{uploader}</span>
+                        <span class="feat-tag">{platform}</span>
+                        <span class="feat-tag">{id}</span>
+                        <span class="feat-tag">{upload_date}</span>
+                        <span class="feat-tag">{quality}</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Feature 2: Automatic Folder & Subfolder Organization -->
+            <div class="col-lg-6 col-md-6" data-aos="fade-up" data-aos-delay="150">
+                <div class="feat-mod-card" style="--mc:#10b981; --mc-light:rgba(16,185,129,0.08);">
+                    <div class="feat-mod-icon"><i class="fa-solid fa-folder-tree"></i></div>
+                    <h5 class="fw-extrabold text-dark mb-1">2. Automatic Folder &amp; Subfolder Organization</h5>
+                    <p class="text-muted small mb-2" style="line-height:1.7;">Keep thousands of downloads neatly structured without lifting a finger:</p>
+                    <ul class="feat-list">
+                        <li><i class="fa-solid fa-folder text-success"></i><span><strong>Flat:</strong> All files saved cleanly in your chosen folder</span></li>
+                        <li><i class="fa-solid fa-folder-open text-success"></i><span><strong>By Platform:</strong> Automatically sorts into <code>YouTube/</code>, <code>Facebook/</code>, <code>TikTok/</code>, etc.</span></li>
+                        <li><i class="fa-solid fa-user-tag text-success"></i><span><strong>By Uploader / Author:</strong> Creates a clean folder for every channel or creator</span></li>
+                        <li><i class="fa-solid fa-sitemap text-success"></i><span><strong>Platform / Uploader:</strong> Nested structure (<code>YouTube/ChannelName/video.mp4</code>)</span></li>
+                    </ul>
+                    <div class="feat-tags">
+                        <span class="feat-tag">Auto Subfolders</span>
+                        <span class="feat-tag">Zero Clutter</span>
+                        <span class="feat-tag">Creator Sorting</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Feature 3: Batch Channel, Playlist & Profile Grabber -->
+            <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="200">
+                <div class="feat-mod-card" style="--mc:#8b5cf6; --mc-light:rgba(139,92,246,0.08);">
+                    <div class="feat-mod-icon"><i class="fa-solid fa-layer-group"></i></div>
+                    <h5 class="fw-extrabold text-dark mb-1">3. Batch Channel, Playlist &amp; Profile Grabber</h5>
+                    <p class="text-muted small" style="line-height:1.7;">Paste a channel, playlist, or X/Twitter profile URL and fetch <strong>20, 50, 100, 200, or all available items</strong> into a clean queue. Select what you want, pick your quality, and download everything in one batch.</p>
+                    <div class="feat-tags">
+                        <span class="feat-tag">Full Channels</span>
+                        <span class="feat-tag">Playlists</span>
+                        <span class="feat-tag">X Media Profiles</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Feature 4: Up to 4K Ultra-HD & MP3 Audio Extraction -->
+            <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="250">
+                <div class="feat-mod-card" style="--mc:#ef4444; --mc-light:rgba(239,68,68,0.08);">
+                    <div class="feat-mod-icon"><i class="fa-solid fa-film"></i></div>
+                    <h5 class="fw-extrabold text-dark mb-1">4. Up to 4K Ultra-HD &amp; MP3 Audio Extraction</h5>
+                    <p class="text-muted small" style="line-height:1.7;">Pick <strong>Best Available (4K / 2K)</strong>, <strong>1080p</strong>, <strong>720p</strong>, <strong>480p</strong>, or <strong>Audio Only (MP3)</strong>. Built-in FFmpeg merges high-bitrate video and audio streams automatically.</p>
+                    <div class="feat-tags">
+                        <span class="feat-tag">4K / 2K UHD</span>
+                        <span class="feat-tag">MP3 Audio</span>
+                        <span class="feat-tag">Built-in FFmpeg</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Feature 5: Resume Interrupted Downloads & Duplicate Protection -->
+            <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="300">
+                <div class="feat-mod-card" style="--mc:#f59e0b; --mc-light:rgba(245,158,11,0.08);">
+                    <div class="feat-mod-icon"><i class="fa-solid fa-rotate-right"></i></div>
+                    <h5 class="fw-extrabold text-dark mb-1">5. Resume Interrupted Downloads &amp; Duplicate Protection</h5>
+                    <ul class="feat-list">
+                        <li><i class="fa-solid fa-circle-play text-warning"></i><span><strong>Smart Resume:</strong> Internet dropped? Resume partial <code>.part</code> downloads without starting over.</span></li>
+                        <li><i class="fa-solid fa-database text-warning"></i><span><strong>Download Archive:</strong> Tracks your history so you never waste time or bandwidth re-downloading the same video twice.</span></li>
+                    </ul>
+                    <div class="feat-tags">
+                        <span class="feat-tag">.part Resume</span>
+                        <span class="feat-tag">Archive History</span>
+                        <span class="feat-tag">Zero Duplicates</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Feature 6: Private & Age-Restricted Video Support -->
+            <div class="col-lg-6 col-md-6" data-aos="fade-up" data-aos-delay="150">
+                <div class="feat-mod-card" style="--mc:#6366f1; --mc-light:rgba(99,102,241,0.08);">
+                    <div class="feat-mod-icon"><i class="fa-solid fa-cookie-bite"></i></div>
+                    <h5 class="fw-extrabold text-dark mb-1">6. Private &amp; Age-Restricted Video Support (Encrypted Cookies)</h5>
+                    <p class="text-muted small" style="line-height:1.7;">Import cookies from Chrome, Edge, Firefox, Brave, or a cookies file with <strong>local machine encryption</strong> so you can safely download your private, member-only, or age-restricted content.</p>
+                    <div class="feat-tags">
+                        <span class="feat-tag">Chrome / Edge / Firefox / Brave</span>
+                        <span class="feat-tag">Local Encryption</span>
+                        <span class="feat-tag">Member-Only Content</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Feature 7: Built for Desktop Speed & Comfort -->
+            <div class="col-lg-6 col-md-12" data-aos="fade-up" data-aos-delay="220">
+                <div class="feat-mod-card" style="--mc:#14b8a6; --mc-light:rgba(20,184,166,0.08);">
+                    <div class="feat-mod-icon"><i class="fa-solid fa-bolt"></i></div>
+                    <h5 class="fw-extrabold text-dark mb-1">7. Built for Desktop Speed &amp; Comfort</h5>
+                    <ul class="feat-list">
+                        <li><i class="fa-solid fa-clipboard-check text-success"></i><span><strong>Clipboard Auto-Detect &amp; Drag-and-Drop</strong> URL support</span></li>
+                        <li><i class="fa-solid fa-folder-open text-success"></i><span><strong>1-Click "Open in Explorer"</strong> on any completed download</span></li>
+                        <li><i class="fa-solid fa-circle-half-stroke text-success"></i><span><strong>Light &amp; Dark Mode</strong> with crisp responsive typography</span></li>
+                        <li><i class="fa-brands fa-windows text-success"></i><span><strong>100% Standalone Installer</strong> &mdash; no command line, no Python, no FFmpeg installation required</span></li>
+                    </ul>
+                    <div class="feat-tags">
+                        <span class="feat-tag">Auto-Detect URL</span>
+                        <span class="feat-tag">Light &amp; Dark Mode</span>
+                        <span class="feat-tag">Zero CLI Needed</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- 4. PRICING CARD (1-YEAR PRO PLAN) -->
+<section id="pricing" class="py-5 bg-white border-top border-bottom" data-aos="fade-up">
+    <div class="container py-3" style="max-width:760px;">
+        <div class="text-center mb-5" data-aos="fade-up">
+            <span class="sec-badge">Pro License</span>
+            <h2 class="fw-extrabold text-dark display-6 mb-2">Simple, All-Inclusive Annual Plan</h2>
+            <div class="sec-line mx-auto"></div>
+            <p class="text-muted mt-3">Every feature, every platform, and every future extractor update unlocked for 1 full year.</p>
+        </div>
+
+        <div class="price-card popular" data-aos="zoom-in" data-aos-delay="100">
+            <div class="popular-badge"><i class="fa-solid fa-star me-1"></i> MOST POPULAR &middot; BEST VALUE</div>
+
+            <div class="text-center mt-2 mb-4 pb-4 border-bottom">
+                <h4 class="fw-extrabold text-dark mb-2">FBMPrime Grab Pro &mdash; 1 Year License</h4>
+                <div class="d-flex justify-content-center align-items-baseline gap-2 my-3">
+                    <span class="text-muted fw-bold fs-3">$</span>
+                    <span class="price-amount-val text-primary">35</span>
+                    <span class="text-muted fw-semibold fs-6">/ 1 Full Year</span>
+                </div>
+                <span class="badge bg-success bg-opacity-10 text-success border border-success border-opacity-25 rounded-pill px-3 py-1 fw-bold mb-2">
+                    Introductory Price: $34.97
+                </span>
+                <p class="text-muted small mb-0 mt-1 fw-semibold">
+                    <i class="fa-solid fa-shield-check text-primary me-1"></i> One-time annual payment. No auto-renewal surprises.
+                </p>
+            </div>
+
+            <h6 class="fw-bold text-uppercase text-muted small mb-3" style="letter-spacing:0.8px;">What's Included:</h6>
+            <ul class="price-features list-unstyled mb-4">
+                <li><i class="fa-solid fa-circle-check check"></i><span>Full Windows Desktop App (1-Click Setup Installer)</span></li>
+                <li><i class="fa-solid fa-circle-check check"></i><span>Unlimited Downloads across 20+ Supported Platforms</span></li>
+                <li><i class="fa-solid fa-circle-check check"></i><span>4K / 1080p / MP3 + Built-in FFmpeg Engine</span></li>
+                <li><i class="fa-solid fa-circle-check check"></i><span>Smart Filename Templates (<code>{upload_date}</code>, <code>{title}</code>, <code>{uploader}</code>, etc.)</span></li>
+                <li><i class="fa-solid fa-circle-check check"></i><span>Auto Channel &amp; Platform Subfolder Organization</span></li>
+                <li><i class="fa-solid fa-circle-check check"></i><span>Batch Channel, Playlist &amp; X/Twitter Profile Grabbing</span></li>
+                <li><i class="fa-solid fa-circle-check check"></i><span>Encrypted Cookie Manager + Resume Support</span></li>
+                <li><i class="fa-solid fa-circle-check check"></i><span><strong>All Upcoming Platforms &amp; New Features Included Free</strong> via In-App Auto-Update</span></li>
+                <li><i class="fa-solid fa-circle-check check"></i><span>Priority Customer Support (1 Year)</span></li>
+            </ul>
+
+            <a href="https://wa.me/923241703901?text=Hi!+I+want+to+buy+FBMPrime+Grab+Pro+1-Year+License+(%2435)" target="_blank" rel="noopener noreferrer" class="btn-fbm-primary w-100 justify-content-center py-3 fs-5 mb-3">
+                <i class="fa-solid fa-bolt"></i> Buy Pro License &mdash; $35
+            </a>
+
+            <div class="text-center mt-3">
+                <div class="small fw-bold text-muted mb-2">Accepted Payment Methods:</div>
+                <div class="d-flex justify-content-center flex-wrap gap-2">
+                    <span class="pay-method-pill"><i class="fa-regular fa-credit-card text-primary"></i> Credit/Debit Card</span>
+                    <span class="pay-method-pill"><i class="fa-brands fa-paypal text-info"></i> PayPal</span>
+                    <span class="pay-method-pill"><i class="fa-solid fa-globe text-success"></i> Wise</span>
+                    <span class="pay-method-pill"><i class="fa-brands fa-bitcoin text-warning"></i> Crypto / USDT</span>
+                    <span class="pay-method-pill"><i class="fa-solid fa-building-columns text-secondary"></i> Bank Transfer / Easypaisa / JazzCash</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Future Updates Guarantee -->
+        <div class="mt-4 p-4 rounded-4 border border-primary border-opacity-25 text-center" style="background:rgba(37,99,235,0.04);" data-aos="fade-up">
+            <i class="fa-solid fa-arrows-rotate text-primary fs-4 mb-2 d-block"></i>
+            <strong class="text-dark">Future Updates Guarantee:</strong>
+            <span class="text-muted small d-block mt-1" style="line-height:1.7;">
+                <em>We actively ship updates! Throughout your 1-year license, every newly added platform, extractor fix, and pro feature is pushed directly to your app automatically.</em>
+            </span>
+        </div>
+    </div>
+</section>
+
+<!-- 5. FREQUENTLY ASKED QUESTIONS (FAQ) -->
+<section id="faq" class="py-5" style="background:#f8fafc;" data-aos="fade-up">
+    <div class="container py-2" style="max-width:840px;">
+        <div class="text-center mb-5" data-aos="fade-up">
+            <span class="sec-badge">FAQ</span>
+            <h2 class="fw-extrabold text-dark display-6 mb-2">Frequently Asked Questions</h2>
+            <div class="sec-line mx-auto"></div>
+        </div>
+        <div id="grabFAQ">
+            <div class="faq-item" onclick="toggleFaq(this)">
+                <div class="faq-q"><span>Q1: Do I need to install Python, FFmpeg, or any extra plugins on my PC?</span><div class="faq-arrow"><i class="fas fa-chevron-down"></i></div></div>
+                <div class="faq-a"><p>No. FBMPrime Grab comes as a single all-in-one Windows installer with FFmpeg, FFprobe, PhantomJS, and all download engines pre-packaged inside. Install once and start downloading immediately.</p></div>
+            </div>
+            <div class="faq-item" onclick="toggleFaq(this)">
+                <div class="faq-q"><span>Q2: How do I receive and activate my license key after payment?</span><div class="faq-arrow"><i class="fas fa-chevron-down"></i></div></div>
+                <div class="faq-a"><p>Right after purchase, you receive your unique Pro License Key. Open FBMPrime Grab, paste the key into the activation screen, and your Pro features unlock instantly.</p></div>
+            </div>
+            <div class="faq-item" onclick="toggleFaq(this)">
+                <div class="faq-q"><span>Q3: Can I save videos with their original Title and Upload Date?</span><div class="faq-arrow"><i class="fas fa-chevron-down"></i></div></div>
+                <div class="faq-a"><p>Yes! In Settings &rarr; Filename Template, you can pick presets like <code>{title}</code>, <code>{upload_date} - {title}</code>, or <code>{uploader} - {title}</code>, and customize folders by Platform or Uploader.</p></div>
+            </div>
+            <div class="faq-item" onclick="toggleFaq(this)">
+                <div class="faq-q"><span>Q4: Can it download private Facebook, Instagram, or age-restricted YouTube videos?</span><div class="faq-arrow"><i class="fas fa-chevron-down"></i></div></div>
+                <div class="faq-a"><p>Yes. You can import your browser cookies directly inside the app's Cookie Manager (stored encrypted locally on your PC) to access content your account is permitted to view.</p></div>
+            </div>
+            <div class="faq-item" onclick="toggleFaq(this)">
+                <div class="faq-q"><span>Q5: What happens if a download stops halfway or my internet disconnects?</span><div class="faq-arrow"><i class="fas fa-chevron-down"></i></div></div>
+                <div class="faq-a"><p>FBMPrime Grab supports partial <code>.part</code> download resuming so you can continue where it left off instead of restarting from 0%.</p></div>
+            </div>
+            <div class="faq-item" onclick="toggleFaq(this)">
+                <div class="faq-q"><span>Q6: Will I get new platforms and features added in the future?</span><div class="faq-arrow"><i class="fas fa-chevron-down"></i></div></div>
+                <div class="faq-a"><p>Yes! Your 1-year license includes all software updates, extractor updates, newly supported platforms, and upcoming pro features via the built-in 1-click Auto-Updater.</p></div>
+            </div>
+            <div class="faq-item" onclick="toggleFaq(this)">
+                <div class="faq-q"><span>Q7: Can I move my license if I change or format my PC?</span><div class="faq-arrow"><i class="fas fa-chevron-down"></i></div></div>
+                <div class="faq-a"><p>Licenses are bound to 1 Windows PC for security. If you upgrade or reset your computer, simply contact support with your license key and we'll reset your hardware lock.</p></div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- 6. CONTACT & SUPPORT SECTION -->
+<section id="contact" class="py-5 bg-white border-top" data-aos="fade-up">
+    <div class="container py-2" style="max-width:960px;">
+        <div class="cta-contact-box text-center">
+            <span class="badge bg-white bg-opacity-10 text-white border border-white border-opacity-25 rounded-pill px-3 py-1 fw-bold mb-3 d-inline-block">Contact &amp; Support</span>
+            <h2 class="fw-extrabold text-white display-6 mb-3">Need Help or Want a Bulk / Agency License?</h2>
+            <p class="text-light mx-auto mb-5" style="opacity:0.86; font-size:16px; max-width:640px;">
+                Have a question before buying, need a hardware reset, or want a custom team/agency package? Reach out anytime.
+            </p>
+
+            <div class="row g-3 mb-5">
+                <div class="col-md-6 col-lg-3">
+                    <a href="mailto:fbmprime@gmail.com" class="text-decoration-none">
+                        <div class="support-info-card h-100">
+                            <div class="text-warning small fw-bold mb-1"><i class="fa-solid fa-envelope me-1"></i> Support Email</div>
+                            <div class="text-white fw-bold small" style="word-break:break-all;">fbmprime@gmail.com</div>
+                        </div>
+                    </a>
+                </div>
+                <div class="col-md-6 col-lg-3">
+                    <a href="https://wa.me/923241703901" target="_blank" rel="noopener noreferrer" class="text-decoration-none">
+                        <div class="support-info-card h-100">
+                            <div class="text-success small fw-bold mb-1"><i class="fa-brands fa-whatsapp me-1"></i> WhatsApp</div>
+                            <div class="text-white fw-bold small">+92 324 1703901</div>
+                        </div>
+                    </a>
+                </div>
+                <div class="col-md-6 col-lg-3">
+                    <a href="https://t.me/Fbmprime" target="_blank" rel="noopener noreferrer" class="text-decoration-none">
+                        <div class="support-info-card h-100">
+                            <div class="text-info small fw-bold mb-1"><i class="fa-brands fa-telegram me-1"></i> Telegram</div>
+                            <div class="text-white fw-bold small">@Fbmprime</div>
+                        </div>
+                    </a>
+                </div>
+                <div class="col-md-6 col-lg-3">
+                    <div class="support-info-card h-100">
+                        <div class="text-primary small fw-bold mb-1" style="color:#93c5fd!important;"><i class="fa-solid fa-clock me-1"></i> Support Hours</div>
+                        <div class="text-white fw-bold small">Mon &ndash; Sat &middot; 10 AM &ndash; 10 PM PKT</div>
+                        <div class="small mt-1" style="color:#94a3b8;font-size:11px;">Response: Under 2&ndash;4 hours</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="d-flex justify-content-center gap-3 flex-wrap">
+                <a href="https://wa.me/923241703901?text=Hi!+I+have+a+question+about+FBMPrime+Grab" target="_blank" rel="noopener noreferrer" class="btn-wa-cta fs-6 px-4 py-3">
+                    <i class="fa-brands fa-whatsapp fs-5"></i> Chat on WhatsApp
+                </a>
+                <a href="https://t.me/Fbmprime" target="_blank" rel="noopener noreferrer" class="btn btn-outline-light btn-lg rounded-pill px-4 fw-semibold">
+                    <i class="fa-brands fa-telegram me-1"></i> Message on Telegram
+                </a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- 7. FOOTER -->
+<footer>
+    <div class="container text-center">
+        <div class="foot-logo">FBMPrime Grab</div>
+        <p class="small mb-3">Fast, Organized Desktop Media Downloader for Windows.</p>
+        <div class="d-flex justify-content-center gap-3 mb-4">
+            <a href="https://wa.me/923241703901" target="_blank" rel="noopener noreferrer" class="text-light fs-5" title="+92 324 1703901"><i class="fa-brands fa-whatsapp"></i></a>
+            <a href="https://t.me/Fbmprime" target="_blank" rel="noopener noreferrer" class="text-light fs-5" title="@Fbmprime"><i class="fa-brands fa-telegram"></i></a>
+            <a href="mailto:fbmprime@gmail.com" class="text-light fs-5" title="fbmprime@gmail.com"><i class="fa-solid fa-envelope"></i></a>
+            <a href="https://github.com/mrtechpk1-ai/FBMprime" target="_blank" rel="noopener noreferrer" class="text-light fs-5" title="GitHub"><i class="fa-brands fa-github"></i></a>
+        </div>
+        <p class="foot-links mb-3">
+            <a href="../">Main Portfolio (fbmprime.store)</a> &nbsp;&middot;&nbsp;
+            <a href="#termsModal" data-bs-toggle="modal">Terms of Service</a> &nbsp;&middot;&nbsp;
+            <a href="#privacyModal" data-bs-toggle="modal">Privacy Policy</a> &nbsp;&middot;&nbsp;
+            <a href="#contact">Contact Support</a>
+        </p>
+        <p class="small mx-auto mb-3" style="color:#64748b;max-width:760px;line-height:1.6;">
+            <em>Disclaimer: FBMPrime Grab is intended for downloading content you own, have permission to archive, or that is licensed for offline use. Users are responsible for complying with each platform's terms and local copyright laws.</em>
+        </p>
+        <p class="m-0 small" style="color:#475569;">&copy; 2026 FBMPrime Grab. All rights reserved.</p>
+    </div>
+</footer>
+
+<!-- Terms of Service Modal -->
+<div class="modal fade" id="termsModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content rounded-4 border-0 shadow-lg">
+            <div class="modal-header border-bottom">
+                <h5 class="modal-title fw-bold">Terms of Service &mdash; FBMPrime Grab</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body small text-muted" style="line-height:1.75;">
+                <p><strong>1. License Usage:</strong> Each FBMPrime Grab Pro license is valid for 1 year on 1 Windows PC (hardware-bound). Hardware resets are available through support when upgrading or formatting your PC.</p>
+                <p><strong>2. Permitted Content:</strong> FBMPrime Grab is designed solely for archiving content you own, have explicit permission to download, or that is licensed for offline use. Users must comply with applicable copyright laws and platform terms.</p>
+                <p class="mb-0"><strong>3. Updates &amp; Support:</strong> Your active 1-year plan includes all in-app extractor updates, newly added platforms, and priority customer support.</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Privacy Policy Modal -->
+<div class="modal fade" id="privacyModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content rounded-4 border-0 shadow-lg">
+            <div class="modal-header border-bottom">
+                <h5 class="modal-title fw-bold">Privacy Policy &mdash; FBMPrime Grab</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body small text-muted" style="line-height:1.75;">
+                <p><strong>1. Local Processing:</strong> All video downloads, FFmpeg media merging, filename organization, and download history tracking run locally on your Windows PC.</p>
+                <p><strong>2. Cookie Encryption:</strong> Browser cookies imported into the Cookie Manager are encrypted locally on your machine and are never uploaded or shared with third-party servers.</p>
+                <p class="mb-0"><strong>3. License Verification:</strong> Only minimal hardware signature metadata required for license validation and app auto-updates is processed.</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+<script>
+    AOS.init({ duration: 800, once: true, offset: 60 });
+
+    function toggleFaq(el) {
+        var isOpen = el.classList.contains('open');
+        document.querySelectorAll('.faq-item').forEach(function(f) { f.classList.remove('open'); });
+        if (!isOpen) el.classList.add('open');
+    }
+
+    var btt = document.getElementById('btt');
+    window.addEventListener('scroll', function() {
+        if (window.scrollY > 300) btt.classList.add('show');
+        else btt.classList.remove('show');
+    });
+    btt.addEventListener('click', function() { window.scrollTo({ top: 0, behavior: 'smooth' }); });
+</script>
+</body>
+</html>

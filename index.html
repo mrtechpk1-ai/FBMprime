@@ -379,7 +379,12 @@
             transform: rotate(-15deg);
         }
         .project-card.featured::before { content: '\f594'; color: #7c3aed; }
-        .project-card:not(.featured)::before { content: '\f544'; color: #2563eb; }
+        .project-card:not(.featured):not(.grab-featured)::before { content: '\f544'; color: #2563eb; }
+        .project-card.grab-featured {
+            border-color: #10b981;
+            background: linear-gradient(180deg, #ffffff 0%, #ecfdf5 100%);
+        }
+        .project-card.grab-featured::before { content: '\f019'; color: #10b981; }
         
         .project-card:hover { transform: translateY(-12px); }
         .project-card.featured:hover {
@@ -388,11 +393,17 @@
         }
         .project-card.featured:hover::before { opacity: 0.08; transform: rotate(0deg) scale(1.1); }
         
-        .project-card:not(.featured):hover {
+        .project-card:not(.featured):not(.grab-featured):hover {
             box-shadow: 0 25px 50px rgba(37, 99, 235, 0.15);
             border-color: rgba(37, 99, 235, 0.4);
         }
-        .project-card:not(.featured):hover::before { opacity: 0.08; transform: rotate(0deg) scale(1.1); }
+        .project-card:not(.featured):not(.grab-featured):hover::before { opacity: 0.08; transform: rotate(0deg) scale(1.1); }
+
+        .project-card.grab-featured:hover {
+            box-shadow: 0 25px 50px rgba(16, 185, 129, 0.16);
+            border-color: rgba(16, 185, 129, 0.45);
+        }
+        .project-card.grab-featured:hover::before { opacity: 0.08; transform: rotate(0deg) scale(1.1); }
         
         .project-btn { transition: all 0.3s ease; }
         .project-btn i { transition: transform 0.3s ease; }
@@ -547,6 +558,16 @@
                 <ul class="navbar-nav ms-auto align-items-center gap-3">
                     <li class="nav-item"><a class="nav-link fw-semibold" href="#services">Services</a></li>
                     <li class="nav-item"><a class="nav-link fw-semibold" href="#projects">Projects</a></li>
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle fw-semibold text-primary" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                            Products
+                        </a>
+                        <ul class="dropdown-menu border-0 shadow-lg rounded-3 p-2">
+                            <li><a class="dropdown-item rounded-2 py-2 fw-semibold" href="https://fbmprime.store/hostelmanagementsystem" target="_blank" rel="noopener noreferrer"><i class="fa-solid fa-hotel text-purple me-2" style="color:#7c3aed;"></i>Hostel Management System</a></li>
+                            <li><a class="dropdown-item rounded-2 py-2 fw-semibold" href="https://fbmprime.store/fbmprime-bot" target="_blank" rel="noopener noreferrer"><i class="fa-solid fa-robot text-primary me-2"></i>FBM Prime Bot</a></li>
+                            <li><a class="dropdown-item rounded-2 py-2 fw-semibold" href="https://fbmprime.store/fbmprime-grab/" target="_blank" rel="noopener noreferrer"><i class="fa-solid fa-cloud-arrow-down text-success me-2"></i>FBMPrime Grab <span class="badge bg-success ms-1" style="font-size:10px;">NEW</span></a></li>
+                        </ul>
+                    </li>
                     <li class="nav-item"><a class="nav-link fw-semibold" href="#skills">Skills</a></li>
                     <li class="nav-item"><a class="nav-link fw-semibold" href="#about">About Me</a></li>
                     <li class="nav-item">
@@ -697,7 +718,7 @@
         </div>
     </section>
 <section id="projects" class="py-5 position-relative" style="background: #f8fafc;" data-aos="fade-up">
-        <div class="container position-relative" style="max-width: 1150px; z-index: 2;">
+        <div class="container position-relative" style="max-width: 1240px; z-index: 2;">
             <div class="text-center mb-5" data-aos="fade-up">
                 <span class="badge bg-primary bg-opacity-10 text-primary border border-primary border-opacity-25 rounded-pill px-3 py-1 fw-bold mb-3 shadow-sm" style="letter-spacing: 1px;">CASE STUDIES</span>
                 <h2 class="fw-extrabold text-dark display-6 mb-3">Featured Software Projects</h2>
@@ -705,10 +726,10 @@
                 <p class="text-muted fs-6 mt-4 mx-auto" style="max-width: 650px;">In-depth breakdown of production software applications engineered for high-volume business clients.</p>
             </div>
 
-            <div class="row g-5">
+            <div class="row g-4">
                 <!-- Project 1 -->
-                <div class="col-lg-6" data-aos="fade-right" data-aos-duration="1000">
-                    <div class="project-card featured shadow-sm bg-white">
+                <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-duration="900">
+                    <div class="project-card featured shadow-sm bg-white d-flex flex-column p-4 p-xl-5">
                         <div class="d-flex align-items-center gap-3 mb-4">
                             <div class="d-flex align-items-center justify-content-center rounded-circle shadow-sm" style="width: 55px; height: 55px; color: #7c3aed; background: rgba(124, 58, 237, 0.1);">
                                 <i class="fa-solid fa-hotel fs-4"></i>
@@ -716,14 +737,14 @@
                             <span class="badge rounded-pill fw-bold border py-2 px-3" style="color: #7c3aed; background: rgba(124, 58, 237, 0.05); border-color: rgba(124, 58, 237, 0.2) !important; letter-spacing: 0.5px;">PROPERTY TECH</span>
                         </div>
                         
-                        <h3 class="fw-extrabold text-dark mb-3" style="font-size: 1.8rem;">Hostel Management System</h3>
-                        <p class="text-muted small mb-4" style="line-height: 1.8; font-size: 0.95rem;">A 100% offline desktop management software built to replace paper registers, prevent calculation errors, and automate daily hostel operations.</p>
+                        <h3 class="fw-extrabold text-dark mb-3" style="font-size: 1.55rem;">Hostel Management System</h3>
+                        <p class="text-muted small mb-4" style="line-height: 1.8; font-size: 0.93rem;">A 100% offline desktop management software built to replace paper registers, prevent calculation errors, and automate daily hostel operations.</p>
                         
                         <h6 class="fw-bold text-dark small mb-3 text-uppercase" style="letter-spacing: 0.5px;">Key Highlights:</h6>
                         <ul class="list-unstyled d-flex flex-column gap-3 small text-muted mb-4">
-                            <li class="d-flex align-items-start gap-3"><i class="fa-solid fa-circle-check text-success mt-1 fs-6"></i> <span style="line-height: 1.5;">Automated partial-month rent & PDF receipt generation.</span></li>
-                            <li class="d-flex align-items-start gap-3"><i class="fa-solid fa-circle-check text-success mt-1 fs-6"></i> <span style="line-height: 1.5;">Real-time P&L dashboard & student bio-data tracking.</span></li>
-                            <li class="d-flex align-items-start gap-3"><i class="fa-solid fa-circle-check text-success mt-1 fs-6"></i> <span style="line-height: 1.5;">Built-in staff payroll advance tracking & deductions.</span></li>
+                            <li class="d-flex align-items-start gap-3"><i class="fa-solid fa-circle-check text-success mt-1 fs-6"></i> <span style="line-height: 1.5;">Automated partial-month rent &amp; PDF receipt generation.</span></li>
+                            <li class="d-flex align-items-start gap-3"><i class="fa-solid fa-circle-check text-success mt-1 fs-6"></i> <span style="line-height: 1.5;">Real-time P&amp;L dashboard &amp; student bio-data tracking.</span></li>
+                            <li class="d-flex align-items-start gap-3"><i class="fa-solid fa-circle-check text-success mt-1 fs-6"></i> <span style="line-height: 1.5;">Built-in staff payroll advance tracking &amp; deductions.</span></li>
                         </ul>
 
                         <div class="mb-4 d-flex flex-wrap gap-2">
@@ -732,34 +753,34 @@
                             <span class="badge bg-light text-dark border tech-badge py-2 px-3 shadow-sm"><i class="fa-solid fa-database text-info me-1"></i> SQLite WAL</span>
                         </div>
 
-                        <div class="p-3 rounded-3 small fw-bold text-success mb-4 text-center border border-success border-opacity-25 shadow-sm" style="background: linear-gradient(90deg, rgba(25,135,84,0.05), rgba(25,135,84,0.1)); font-size: 0.9rem;">
-                            🚀 Impact: Reduced manual paperwork by 95% & managed 1,000+ beds daily.
+                        <div class="p-3 rounded-3 small fw-bold text-success mb-4 text-center border border-success border-opacity-25 shadow-sm mt-auto" style="background: linear-gradient(90deg, rgba(25,135,84,0.05), rgba(25,135,84,0.1)); font-size: 0.88rem;">
+                            🚀 Impact: Reduced manual paperwork by 95% &amp; managed 1,000+ beds daily.
                         </div>
 
-                        <a href="https://fbmprime.store/hostelmanagementsystem" rel="noopener" target="_blank" rel="noopener noreferrer" class="project-btn btn btn-primary w-100 fw-bold py-3 rounded-3 shadow-sm d-flex align-items-center justify-content-center gap-2" style="background: linear-gradient(135deg, #6d28d9, #7c3aed); border: none; font-size: 1.05rem;">
-                            View Product Details & Buy <i class="fa-solid fa-arrow-right fs-5"></i>
+                        <a href="https://fbmprime.store/hostelmanagementsystem" rel="noopener noreferrer" target="_blank" class="project-btn btn btn-primary w-100 fw-bold py-3 rounded-3 shadow-sm d-flex align-items-center justify-content-center gap-2" style="background: linear-gradient(135deg, #6d28d9, #7c3aed); border: none; font-size: 1rem;">
+                            View Product Details &amp; Buy <i class="fa-solid fa-arrow-right fs-5"></i>
                         </a>
                     </div>
                 </div>
 
                 <!-- Project 2 -->
-                <div class="col-lg-6" data-aos="fade-left" data-aos-duration="1000" data-aos-delay="200">
-                    <div class="project-card shadow-sm bg-white">
+                <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-duration="900" data-aos-delay="120">
+                    <div class="project-card shadow-sm bg-white d-flex flex-column p-4 p-xl-5">
                         <div class="d-flex align-items-center gap-3 mb-4">
                             <div class="bg-primary bg-opacity-10 text-primary d-flex align-items-center justify-content-center rounded-circle shadow-sm" style="width: 55px; height: 55px;">
                                 <i class="fa-solid fa-robot fs-4"></i>
                             </div>
-                            <span class="badge rounded-pill fw-bold border border-primary border-opacity-25 py-2 px-3" style="color: #2563eb; background: rgba(37, 99, 235, 0.05); letter-spacing: 0.5px;">AUTOMATION & SAAS</span>
+                            <span class="badge rounded-pill fw-bold border border-primary border-opacity-25 py-2 px-3" style="color: #2563eb; background: rgba(37, 99, 235, 0.05); letter-spacing: 0.5px;">AUTOMATION &amp; SAAS</span>
                         </div>
                         
-                        <h3 class="fw-extrabold text-dark mb-3" style="font-size: 1.8rem;">FBM Prime Bot</h3>
-                        <p class="text-muted small mb-4" style="line-height: 1.8; font-size: 0.95rem;">A robust multi-threaded background automation bot engineered for bulk account management, profile creation, and automated marketplace posting.</p>
+                        <h3 class="fw-extrabold text-dark mb-3" style="font-size: 1.55rem;">FBM Prime Bot</h3>
+                        <p class="text-muted small mb-4" style="line-height: 1.8; font-size: 0.93rem;">A robust multi-threaded background automation bot engineered for bulk account management, profile creation, and automated marketplace posting.</p>
 
                         <h6 class="fw-bold text-dark small mb-3 text-uppercase" style="letter-spacing: 0.5px;">Key Highlights:</h6>
                         <ul class="list-unstyled d-flex flex-column gap-3 small text-muted mb-4">
-                            <li class="d-flex align-items-start gap-3"><i class="fa-solid fa-circle-check text-primary mt-1 fs-6"></i> <span style="line-height: 1.5;">Browser fingerprint spoofing & intelligent proxy rotation.</span></li>
+                            <li class="d-flex align-items-start gap-3"><i class="fa-solid fa-circle-check text-primary mt-1 fs-6"></i> <span style="line-height: 1.5;">Browser fingerprint spoofing &amp; intelligent proxy rotation.</span></li>
                             <li class="d-flex align-items-start gap-3"><i class="fa-solid fa-circle-check text-primary mt-1 fs-6"></i> <span style="line-height: 1.5;">Automated form submission with CAPTCHA solving.</span></li>
-                            <li class="d-flex align-items-start gap-3"><i class="fa-solid fa-circle-check text-primary mt-1 fs-6"></i> <span style="line-height: 1.5;">Real-time execution logs & bulk task orchestration.</span></li>
+                            <li class="d-flex align-items-start gap-3"><i class="fa-solid fa-circle-check text-primary mt-1 fs-6"></i> <span style="line-height: 1.5;">Real-time execution logs &amp; bulk task orchestration.</span></li>
                         </ul>
 
                         <div class="mb-4 d-flex flex-wrap gap-2">
@@ -768,12 +789,48 @@
                             <span class="badge bg-light text-dark border tech-badge py-2 px-3 shadow-sm"><i class="fa-brands fa-node-js text-success me-1"></i> Node.js</span>
                         </div>
 
-                        <div class="p-3 rounded-3 small fw-bold text-primary mb-4 text-center border border-primary border-opacity-25 shadow-sm" style="background: linear-gradient(90deg, rgba(37,99,235,0.05), rgba(37,99,235,0.1)); font-size: 0.9rem;">
-                            🚀 Impact: Automated 1,000+ account workflows & scaled organic reach to 10M+ views.
+                        <div class="p-3 rounded-3 small fw-bold text-primary mb-4 text-center border border-primary border-opacity-25 shadow-sm mt-auto" style="background: linear-gradient(90deg, rgba(37,99,235,0.05), rgba(37,99,235,0.1)); font-size: 0.88rem;">
+                            🚀 Impact: Automated 1,000+ account workflows &amp; scaled organic reach to 10M+ views.
                         </div>
 
-                        <a href="https://fbmprime.store/fbmprime-bot" rel="noopener" target="_blank" rel="noopener noreferrer" class="project-btn btn btn-primary w-100 fw-bold py-3 rounded-3 shadow-sm d-flex align-items-center justify-content-center gap-2" style="background: linear-gradient(135deg, #1e3c72, #2563eb); border: none; font-size: 1.05rem;">
-                            View Product Details & Buy <i class="fa-solid fa-arrow-right fs-5"></i>
+                        <a href="https://fbmprime.store/fbmprime-bot" rel="noopener noreferrer" target="_blank" class="project-btn btn btn-primary w-100 fw-bold py-3 rounded-3 shadow-sm d-flex align-items-center justify-content-center gap-2" style="background: linear-gradient(135deg, #1e3c72, #2563eb); border: none; font-size: 1rem;">
+                            View Product Details &amp; Buy <i class="fa-solid fa-arrow-right fs-5"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Project 3: FBMPrime Grab -->
+                <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-duration="900" data-aos-delay="240">
+                    <div class="project-card grab-featured shadow-sm bg-white d-flex flex-column p-4 p-xl-5">
+                        <div class="d-flex align-items-center gap-3 mb-4">
+                            <div class="d-flex align-items-center justify-content-center rounded-circle shadow-sm" style="width: 55px; height: 55px; color: #059669; background: rgba(16, 185, 129, 0.12);">
+                                <i class="fa-solid fa-cloud-arrow-down fs-4"></i>
+                            </div>
+                            <span class="badge rounded-pill fw-bold border py-2 px-3" style="color: #059669; background: rgba(16, 185, 129, 0.08); border-color: rgba(16, 185, 129, 0.25) !important; letter-spacing: 0.5px;">MEDIA DESKTOP APP</span>
+                        </div>
+                        
+                        <h3 class="fw-extrabold text-dark mb-3" style="font-size: 1.55rem;">FBMPrime Grab</h3>
+                        <p class="text-muted small mb-4" style="line-height: 1.8; font-size: 0.93rem;">A fast native Windows desktop downloader for creators and archivists to grab 4K videos, Reels, Shorts, and full channels across 20+ platforms.</p>
+
+                        <h6 class="fw-bold text-dark small mb-3 text-uppercase" style="letter-spacing: 0.5px;">Key Highlights:</h6>
+                        <ul class="list-unstyled d-flex flex-column gap-3 small text-muted mb-4">
+                            <li class="d-flex align-items-start gap-3"><i class="fa-solid fa-circle-check text-success mt-1 fs-6"></i> <span style="line-height: 1.5;">Smart filename templates &amp; auto platform/creator folder sorting.</span></li>
+                            <li class="d-flex align-items-start gap-3"><i class="fa-solid fa-circle-check text-success mt-1 fs-6"></i> <span style="line-height: 1.5;">Batch channel &amp; profile grabbing in up to 4K UHD + MP3.</span></li>
+                            <li class="d-flex align-items-start gap-3"><i class="fa-solid fa-circle-check text-success mt-1 fs-6"></i> <span style="line-height: 1.5;">Built-in FFmpeg, encrypted cookies, resume &amp; auto-updater.</span></li>
+                        </ul>
+
+                        <div class="mb-4 d-flex flex-wrap gap-2">
+                            <span class="badge bg-light text-dark border tech-badge py-2 px-3 shadow-sm"><i class="fa-brands fa-windows text-primary me-1"></i> Windows App</span>
+                            <span class="badge bg-light text-dark border tech-badge py-2 px-3 shadow-sm"><i class="fa-solid fa-film text-success me-1"></i> FFmpeg</span>
+                            <span class="badge bg-light text-dark border tech-badge py-2 px-3 shadow-sm"><i class="fa-solid fa-globe text-info me-1"></i> 20+ Platforms</span>
+                        </div>
+
+                        <div class="p-3 rounded-3 small fw-bold mb-4 text-center border shadow-sm mt-auto" style="color:#047857; border-color:rgba(16,185,129,0.28)!important; background: linear-gradient(90deg, rgba(16,185,129,0.06), rgba(16,185,129,0.12)); font-size: 0.88rem;">
+                            🚀 Impact: Zero-setup 4K archiving with 1-click auto-updates &amp; clean sorting.
+                        </div>
+
+                        <a href="https://fbmprime.store/fbmprime-grab/" rel="noopener noreferrer" target="_blank" class="project-btn btn btn-success w-100 fw-bold py-3 rounded-3 shadow-sm d-flex align-items-center justify-content-center gap-2" style="background: linear-gradient(135deg, #059669, #10b981); border: none; font-size: 1rem;">
+                            View Product Details &amp; Buy <i class="fa-solid fa-arrow-right fs-5"></i>
                         </a>
                     </div>
                 </div>
@@ -1169,6 +1226,7 @@
                                     <option>Custom Web Application Development</option>
                                     <option>Automation Tool / Bot Engineering</option>
                                     <option>Hostel / Management System Inquiry</option>
+                                    <option>FBMPrime Grab Pro License / Inquiry</option>
                                     <option>Other Development Project</option>
                                 </select>
                             </div>
